@@ -25,7 +25,7 @@ export default function Home() {
   useEffect(() => {
     const fetchPosts = async () => {
       const { data, error } = await supabase
-        .from("posts_new")
+        .from("post_new")
         .select("*")
         .order("created_at", { ascending: false });
 

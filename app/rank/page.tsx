@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import { getTimeAgo } from "../utils/time";
+import { DEFAULT_AVATAR } from "../utils/constants";
 import { Post } from "../types";
 
 import { supabase } from "../lib/client";
@@ -50,7 +51,7 @@ function Modal({
         <div className="flex items-center gap-3 p-4 border-b border-border">
           <div className="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-primary">
             <Image
-              src={post.user?.avatar || "https://xynshcnkxdliapebmyaz.supabase.co/storage/v1/object/public/images/posts/unnamed-14.jpg"}
+              src={post.user?.avatar || DEFAULT_AVATAR}
               alt={post.user?.username || "default_user"}
               fill
               className="object-cover"
@@ -98,7 +99,7 @@ export default function RankPage() {
   useEffect(() => {
     const fetchPosts = async () => {
       const { data, error } = await supabase
-        .from("posts_new")
+        .from("post_new")
         .select("id, image_url, caption, likes, user_id, created_at")
         .gt("likes", 5)
         .order("likes", { ascending: false })
