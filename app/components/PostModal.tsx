@@ -40,14 +40,14 @@ export function PostModal({ post, onClose }: PostModalProps) {
         <div className="flex items-center gap-3 p-4 border-b border-border">
           <div className="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-primary">
             <Image
-              src={post.user?.avatar || DEFAULT_AVATAR}
-              alt={post.user?.username || "default_user"}
+              src={post.profile?.avatar_url || DEFAULT_AVATAR}
+              alt={post.profile?.username || "default_user"}
               fill
               className="object-cover"
             />
           </div>
           <div className="flex flex-col">
-            <span className="font-semibold text-foreground">{post.user?.username || "default_user"}</span>
+            <span className="font-semibold text-foreground">{post.profile?.username || "default_user"}</span>
             <span className="text-xs text-foreground/50">{getTimeAgo(new Date(post.created_at))}</span>
           </div>
         </div>
@@ -56,7 +56,7 @@ export function PostModal({ post, onClose }: PostModalProps) {
         <div className="relative w-full aspect-square">
           <Image
             src={post.image_url}
-            alt={`Post de ${post.user?.username || "default_user"}`}
+            alt={`Post de ${post.profile?.username || "default_user"}`}
             fill
             className="object-cover"
           />
@@ -71,7 +71,7 @@ export function PostModal({ post, onClose }: PostModalProps) {
             </span>
           </div>
           <p className="mt-2 text-foreground">
-            <span className="font-semibold">{post.user?.username || "default_user"}</span>{" "}
+            <span className="font-semibold">{post.profile?.username || "default_user"}</span>{" "}
             <span className="text-foreground/80">{post.caption}</span>
           </p>
         </div>
