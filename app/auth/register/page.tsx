@@ -5,6 +5,7 @@ import Link from "next/link";
 import { supabase } from "../../lib/client";
 
 export default function RegisterPage() {
+  const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -26,14 +27,21 @@ export default function RegisterPage() {
       const { error } = await supabase.auth.signUp({
         email,
         password,
+        options: {
+          data: {
+            username: username.trim(),
+            role: "user",
+          },
+        },
       });
 
       if (error) throw error;
 
-      setMessage({ 
-        type: "success", 
-        text: "¡Registro exitoso! Revisa tu correo para confirmar tu cuenta." 
+      setMessage({
+        type: "success",
+        text: "¡Registro exitoso! Revisa tu correo para confirmar tu cuenta."
       });
+      setUsername("");
       setEmail("");
       setPassword("");
       setConfirmPassword("");
@@ -60,6 +68,20 @@ export default function RegisterPage() {
 
         {/* Formulario */}
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <input
+            type="text"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            placeholder="Nombre de usuario"
+            required
+            minLength={3}
+            maxLength={30}
+            pattern="[a-zA-Z0-9_.]+"
+            title="Solo letras, números, puntos y guiones bajos"
+            autoComplete="username"
+            className="w-full px-4 py-3 rounded-xl bg-card-bg border border-border text-foreground placeholder:text-foreground/40 focus:outline-none focus:ring-2 focus:ring-primary/50"
+          />
+
           <input
             type="email"
             value={email}

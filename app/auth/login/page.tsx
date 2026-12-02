@@ -16,12 +16,15 @@ export default function LoginPage() {
     setMessage(null);
 
     try {
-      const { error } = await supabase.auth.signInWithPassword({
+      const { data, error } = await supabase.auth.signInWithPassword({
         email,
         password,
       });
 
       if (error) throw error;
+
+      console.log("👤 Usuario logueado:", data.user);
+      console.log("📋 Metadata:", data.user?.user_metadata);
 
       setMessage({ type: "success", text: "¡Inicio de sesión exitoso!" });
     } catch (error) {
