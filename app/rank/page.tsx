@@ -2,94 +2,11 @@
 
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import { getTimeAgo } from "../utils/time";
-import { DEFAULT_AVATAR } from "../utils/constants";
 import { Post } from "../types";
 
 import { supabase } from "../lib/client";
 import { HeartIcon } from "../components/HeartIcon";
-
-function Modal({
-  post,
-  onClose,
-}: {
-  post: Post;
-  onClose: () => void;
-}) {
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
-      onClick={onClose}
-    >
-      <div
-        className="relative bg-card-bg rounded-xl overflow-hidden max-w-lg w-full shadow-xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Botón cerrar */}
-        <button
-          onClick={onClose}
-          className="absolute top-3 right-3 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors"
-          aria-label="Cerrar"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth={2}
-            stroke="currentColor"
-            className="w-5 h-5"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M6 18L18 6M6 6l12 12"
-            />
-          </svg>
-        </button>
-
-        {/* Header con usuario */}
-        <div className="flex items-center gap-3 p-4 border-b border-border">
-          <div className="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-primary">
-            <Image
-              src={post.user?.avatar || DEFAULT_AVATAR}
-              alt={post.user?.username || "default_user"}
-              fill
-              className="object-cover"
-            />
-          </div>
-          <div className="flex flex-col">
-            <span className="font-semibold text-foreground">{post.user?.username || "default_user"}</span>
-            <span className="text-xs text-foreground/50">{getTimeAgo(new Date(post.created_at))}</span>
-          </div>
-        </div>
-
-        {/* Imagen */}
-        <div className="relative w-full aspect-square">
-          <Image
-            src={post.image_url}
-            alt={`Post de ${post.user?.username || "default_user"}`}
-            fill
-            className="object-cover"
-          />
-        </div>
-
-        {/* Likes y caption */}
-        <div className="p-4">
-          <div className="flex items-center gap-2">
-            <HeartIcon size="sm" />
-            <span className="text-lg font-bold text-foreground">
-              {post.likes.toLocaleString()} likes
-            </span>
-          </div>
-          <p className="mt-2 text-foreground">
-            <span className="font-semibold">{post.user?.username || "default_user"}</span>{" "}
-            <span className="text-foreground/80">{post.caption}</span>
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
+import { PostModal } from "../components/PostModal";
 
 export default function RankPage() {
   const [selectedPost, setSelectedPost] = useState<Post | null>(null);
@@ -155,7 +72,7 @@ export default function RankPage() {
 
       {/* Modal */}
       {selectedPost && (
-        <Modal post={selectedPost} onClose={() => setSelectedPost(null)} />
+        <PostModal post={selectedPost} onClose={() => setSelectedPost(null)} />
       )}
     </div>
   );

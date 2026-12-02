@@ -16,3 +16,8 @@ export interface PostCardProps {
   post: Post;
   onLike: (id: number | string) => void;
 }
+
+export interface PostModalProps {
+  post: Post;
+  onClose: () => void;
+}
