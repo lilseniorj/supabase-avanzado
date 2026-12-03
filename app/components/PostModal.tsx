@@ -67,7 +67,7 @@ export function PostModal({ post, onClose }: PostModalProps) {
           <div className="flex items-center gap-2">
             <HeartIcon size="sm" />
             <span className="text-lg font-bold text-foreground">
-              {post.likes.toLocaleString()} likes
+              {post.likes_count.toLocaleString()} likes
             </span>
           </div>
           <p className="mt-2 text-foreground">
