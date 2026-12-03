@@ -159,7 +159,9 @@ export default function EditProfilePage() {
           .from("images")
           .upload(filePath, avatarFile, {
             cacheControl: "3600",
-            upsert: true,
+            // El nombre lleva Date.now(), nunca sobrescribe: con upsert: false
+            // basta la política de INSERT del bucket (upsert pide también SELECT y UPDATE).
+            upsert: false,
           });
 
         if (uploadError) throw uploadError;
